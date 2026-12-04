@@ -130,6 +130,29 @@ It exits non-zero if it finds a real-looking key, token or private key.
 
 ---
 
+## Project Intel (repository briefs)
+
+Profile → Project Intel reads a public GitHub repository and writes a brief, so
+answers about your own projects can name real functions and files. It is built
+**locally** on this device:
+
+1. the repository is downloaded as a tarball from GitHub (no clone, no token
+   required for public repos),
+2. the code is indexed (files, functions, classes, routes with line numbers),
+3. your configured AI model writes the brief; if no model is available it falls
+   back to a brief generated from the index, so the feature still works.
+
+With your own AI key set in Settings this needs no other account. Optional
+settings:
+
+| Variable | Effect |
+|---|---|
+| `GITHUB_TOKEN` / `GH_TOKEN` | Use a token for private-fork-heavy trees or a higher GitHub allowance |
+| `REPO_BRIEFS_PROVIDER=remote` | Use the upstream cloud service instead (needs a Natively API key) |
+
+The briefs are stored in `%APPDATA%\<appName>\repo-briefs\` and are only read
+when a question is about one of your repositories.
+
 ## What this fork does **not** contain
 
 The `premium/` directory (the Profile Intelligence / Role Insight / Auto Answer

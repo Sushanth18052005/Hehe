@@ -8,14 +8,15 @@ import * as path from 'path';
 import { RepoBriefManager } from './RepoBriefManager';
 import { RepoBriefStore } from './RepoBriefStore';
 import { createRepoBriefClient } from './repoBriefClient';
+import { createLocalRepoBriefClient } from './localRepoBrief';
 import { buildRepoContext, rawGithubFetcher } from './repoBriefContext';
 import { loginFromResume } from './githubRepoLinks';
 
 // On globalThis, not a module variable: the build bundles each file with its
 // own copy of this module, and every copy must see the one manager.
 const SLOT = '__nativelyRepoBriefManager';
-const slot = globalThis as unknown as Record<string, RepoBriefManager | null | undefined>;
-const getInstance = (): RepoBriefManager | null => slot[SLOT] ?? null;
+const slot = globalThis as unknown as Record<string, unknown>;
+const getInstance = (): RepoBriefManager | null => (slot[SLOT] as RepoBriefManager | null) ?? null;
 const setInstance = (m: RepoBriefManager | null): void => { slot[SLOT] = m; };
 
 function userDataDir(): string {
@@ -24,23 +25,46 @@ function userDataDir(): string {
   return app.getPath('userData');
 }
 
+export interface InitRepoBriefsOptions {
+  /** The user's model, used by the local builder to write the brief. */
+  generate?: (systemPrompt: string, context: string) => Promise<string>;
+}
+
 /**
  * @param getProfile the résumé as Profile Intelligence holds it (getProfileData),
  *   read when a build starts so a résumé uploaded later still counts.
+ * @param options.generate the user's model for local briefs.
+ *
+ * Briefs are built locally by default (no Natively account needed). Set
+ * REPO_BRIEFS_PROVIDER=remote to use the upstream cloud service instead, which
+ * needs a Natively API key.
  */
-export function initRepoBriefs(getProfile: () => any = () => null): RepoBriefManager {
+export function initRepoBriefs(
+  getProfile: () => any = () => null,
+  options: InitRepoBriefsOptions = {},
+): RepoBriefManager {
   const existing = getInstance();
   if (existing) return existing;
-  const { nativelyApiBase } = require('../nativelyApiBase') as typeof import('../nativelyApiBase');
-  const client = createRepoBriefClient({
-    baseUrl: nativelyApiBase(),
-    getKey: () => {
-      try {
-        const { CredentialsManager } = require('../CredentialsManager') as typeof import('../CredentialsManager');
-        return CredentialsManager.getInstance().getNativelyApiKey();
-      } catch { return undefined; }
-    },
-  });
+  const useRemote = process.env.REPO_BRIEFS_PROVIDER === 'remote';
+
+  const client = useRemote
+    ? (() => {
+      const { nativelyApiBase } = require('../nativelyApiBase') as typeof import('../nativelyApiBase');
+      return createRepoBriefClient({
+        baseUrl: nativelyApiBase(),
+        getKey: () => {
+          try {
+            const { CredentialsManager } = require('../CredentialsManager') as typeof import('../CredentialsManager');
+            return CredentialsManager.getInstance().getNativelyApiKey();
+          } catch { return undefined; }
+        },
+      });
+    })()
+    : createLocalRepoBriefClient({
+      generate: options.generate,
+      getGithubToken: () => process.env.GITHUB_TOKEN || process.env.GH_TOKEN || undefined,
+    });
+
   const instance = new RepoBriefManager({
     store: new RepoBriefStore(path.join(userDataDir(), 'repo-briefs')),
     client,
@@ -49,6 +73,10 @@ export function initRepoBriefs(getProfile: () => any = () => null): RepoBriefMan
     },
   });
   setInstance(instance);
+  // The local builder needs no key, so anything left "waiting" for one (from a
+  // build before this change, or from the cloud provider) is retried now. The
+  // remote provider still waits for the user to add a key.
+  if (!useRemote) instance.retryWaiting();
   void instance.kick();
   return instance;
 }

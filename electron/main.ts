@@ -3384,9 +3384,16 @@ export class AppState {
 
     // The user's GitHub repositories (#781): resume any brief build cut off by
     // the last quit. Independent of the orchestrator; it only reads the résumé's
-    // GitHub login through it when one exists.
+    // GitHub login through it when one exists. Briefs are built locally with the
+    // user's own model (no Natively account needed).
     try {
-      require('./services/repoBrief').initRepoBriefs(() => this.knowledgeOrchestrator?.getProfileData?.() ?? null);
+      require('./services/repoBrief').initRepoBriefs(
+        () => this.knowledgeOrchestrator?.getProfileData?.() ?? null,
+        {
+          generate: (systemPrompt: string, context: string) =>
+            this.processingHelper.getLLMHelper().generateMeetingSummary(systemPrompt, context),
+        },
+      );
     } catch (error) {
       console.error('[AppState] Failed to initialize repository briefs:', error);
     }

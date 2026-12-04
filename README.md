@@ -35,6 +35,9 @@ computer, and no account is required to start.
   note sections. Build your own.
 - **Role Insight** — compares your résumé against a job description and shows
   fit, gaps and what to be ready for.
+- **Project Intel** — reads your public GitHub repositories and writes a brief of
+  each, so answers about your own code name real functions. Built locally with
+  your own model; no extra account.
 - **Auto Answer** — answers hands-free when a question is aimed at you, and
   stays quiet otherwise.
 - **Visual answers** — diagrams and charts drawn for the answer, for design and
@@ -139,3 +142,4 @@ Personal, educational, research and non-commercial use only. See
 
 This project is based on Natively, originally developed by Natively AI Private
 Limited. It is not affiliated with, endorsed by, or sponsored by them.
+
