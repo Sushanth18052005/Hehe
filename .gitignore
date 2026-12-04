@@ -752,3 +752,12 @@ resources/models/auto-answer-decider/*.onnx
 # Local agent/worktree scratch
 /.kilo/
 
+
+# Disposable one-off scripts written at the repo root (debugging, migrations).
+# They are never part of the project; keep a stray git add -A from committing
+# them, since they can contain secrets copied out of code.
+/.*.cjs
+/.*.mjs
+!/eslint.config.*
+!/postcss.config.*
+!/tailwind.config.*
