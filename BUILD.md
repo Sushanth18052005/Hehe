@@ -134,6 +134,11 @@ It exits non-zero if it finds a real-looking key, token or private key.
 
 The `premium/` directory (the Profile Intelligence / Role Insight / Auto Answer
 engines) is a **private, proprietary module** and is git-ignored upstream. It is
-not part of this repository and must not be published. This fork builds without
-it; the Pro gates open, but the premium engines that are absent fail closed, so
-the app runs on the features implemented in the open source tree.
+not part of this repository and must not be published.
+
+What **is** published is `ui/premium/` — the UI panels written for this fork
+(Modes manager, Role Insight view, Auto Answer cards, negotiation coaching).
+`src/premium/index.tsx` loads `ui/premium/` first and only then the private
+`premium/src/`, so a clone builds with a **working Modes panel** and the other
+panels even though the proprietary engines are absent. Those engines fail closed:
+Pro gates open, features that need them report they are unavailable.

@@ -1,4 +1,4 @@
-{
+﻿{
   "compilerOptions": {
     "target": "ESNext",
     "lib": ["DOM", "DOM.Iterable", "ESNext"], // Browser APIs
@@ -29,6 +29,7 @@
       "@config/*": ["./src/config/*"]
     }
   },
-  "include": ["src", "premium/src"], // React source files and optional premium components
+  "include": ["src", "ui/premium", "premium/src"], // React source; ui/premium ships with the repo, premium/src is the optional private checkout
   "references": [{ "path": "./tsconfig.node.json" }]
 }
+
