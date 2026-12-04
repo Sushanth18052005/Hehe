@@ -1,4 +1,4 @@
-name: Release (macOS signed + notarized)
+﻿name: Release (macOS signed + notarized)
 
 # Builds a Developer ID-signed, notarized, stapled macOS release (dmg + zip)
 # for both arm64 and x64, then uploads the artifacts to the GitHub Release.
@@ -14,17 +14,17 @@ name: Release (macOS signed + notarized)
 # (APPLE_API_KEY / APPLE_API_KEY_ID / APPLE_API_ISSUER), the recommended
 # non-interactive path. Both built-in notarize and the DMG hook read those env vars.
 #
-# ── REQUIRED REPOSITORY SECRETS ────────────────────────────────────────────
+# â”€â”€ REQUIRED REPOSITORY SECRETS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 #   MACOS_CERT_P12_BASE64   base64 of the exported "Developer ID Application" .p12
 #                           (export from Keychain Access; then `base64 -i cert.p12 | pbcopy`)
 #   MACOS_CERT_PASSWORD     password set when exporting the .p12
 #   KEYCHAIN_PASSWORD       any throwaway password for the temporary CI keychain
 #   APPLE_API_KEY_P8_BASE64 base64 of the App Store Connect API key .p8 file
 #   APPLE_API_KEY_ID        the key id (e.g. T9GPZ92M7K)
-#   APPLE_API_ISSUER        the issuer UUID (App Store Connect → Users and Access → Integrations)
+#   APPLE_API_ISSUER        the issuer UUID (App Store Connect â†’ Users and Access â†’ Integrations)
 #
 # Notes:
-#   - We do NOT use the local `natively-notary` keychain profile in CI — that
+#   - We do NOT use the local `natively-notary` keychain profile in CI â€” that
 #     profile only exists on the developer's machine. The api-key env vars
 #     (APPLE_API_KEY / APPLE_API_KEY_ID / APPLE_API_ISSUER) are consumed by
 #     electron-builder's built-in notarytool (app) and afterAllArtifactBuild.cjs (DMG).
@@ -34,10 +34,9 @@ name: Release (macOS signed + notarized)
 #     "auto-discover").
 
 on:
-  push:
-    tags:
-      - 'v*'
-  workflow_dispatch: {} # manual trigger uses the branch/tag selected in the Actions UI
+  # Disabled on push for this fork: a macOS release build needs upstream secrets
+  # and would fail or attempt to publish. Run it by hand if you fork and own it.
+  workflow_dispatch:
 
 permissions:
   contents: write # needed to upload release assets
@@ -50,7 +49,7 @@ jobs:
     # 90 was already tight for two ~28-min app notarizations plus two DMG
     # notarizations. scripts/lib/notary-transient.cjs now retries a DMG submit up
     # to 3x (~25 min each) and stapleWithRetry adds ~8 min of backoff per DMG, so a
-    # run that survives a dropped upload needs materially more headroom — otherwise
+    # run that survives a dropped upload needs materially more headroom â€” otherwise
     # the job is killed mid-retry and the retry buys nothing.
     timeout-minutes: 180
     steps:
@@ -167,14 +166,14 @@ jobs:
         # first, then invoking electron-builder directly, is the reliable path.
         run: |
           set -euo pipefail
-          # create-dmg is required by afterAllArtifactBuild.cjs (DMG rebuild) — install FIRST.
+          # create-dmg is required by afterAllArtifactBuild.cjs (DMG rebuild) â€” install FIRST.
           which create-dmg >/dev/null 2>&1 || brew install create-dmg
           npm run build
           npm run build:electron
           NATIVELY_BUILD_ALL_MAC_ARCHES=1 npm run build:native
           node scripts/ensure-sharp-mac-deps.js
           # Both darwin arches of @napi-rs/canvas. The runner is arm64, so `npm ci`
-          # installs only the arm64 binding and the x64 pack ships without one —
+          # installs only the arm64 binding and the x64 pack ships without one â€”
           # that is how v2.8.7 shipped an Intel DMG whose PDF text extraction died
           # with "DOMMatrix is not defined". postinstall also covers this; the
           # explicit call keeps it true if scripts are ever skipped.
@@ -191,7 +190,7 @@ jobs:
         run: |
           set -euo pipefail
           # The on-disk app identity is disguised at build time (productName,
-          # sourced from scripts/disguise-name.cjs) — the .app is NOT "Natively.app".
+          # sourced from scripts/disguise-name.cjs) â€” the .app is NOT "Natively.app".
           APP_NAME=$(node -p "require('./scripts/disguise-name.cjs').darwin")
           APPS=$(find release -maxdepth 2 -name "${APP_NAME}.app" -path '*mac*')
           if [ -z "$APPS" ]; then echo "No ${APP_NAME}.app found in release/"; exit 1; fi
@@ -205,10 +204,10 @@ jobs:
             # xattr (e.g. com.apple.quarantine). The notarization + stapling
             # pipeline should clear this on signed apps, but a stale flag
             # would make the app refuse to launch on a fresh macOS profile
-            # — exactly the "never opens again" failure mode we shipped to
+            # â€” exactly the "never opens again" failure mode we shipped to
             # production in the past. Treat as a hard release gate.
             if xattr -l "$APP" 2>/dev/null | grep -q 'com.apple.quarantine'; then
-              echo "::error::${APP_NAME}.app carries com.apple.quarantine — would refuse to launch on a fresh macOS profile. Re-run electron-builder to clean the build artifact."
+              echo "::error::${APP_NAME}.app carries com.apple.quarantine â€” would refuse to launch on a fresh macOS profile. Re-run electron-builder to clean the build artifact."
               exit 1
             fi
             echo "::endgroup::"
@@ -247,7 +246,7 @@ jobs:
       # Runtime gate: actually launch the packaged app with no Ollama and no
       # API keys and assert the local fallback preflight passes. This is the
       # only step that proves the packaged binary really works on a clean
-      # machine — the static verifier above can pass even when the runtime
+      # machine â€” the static verifier above can pass even when the runtime
       # worker load path is broken. Uses arm64 to match the runner.
       - name: Packaged no-Ollama no-keys smoke (arm64)
         run: |
@@ -275,3 +274,4 @@ jobs:
             release/*.zip.blockmap
             release/latest-mac.yml
           if-no-files-found: error
+

@@ -27,6 +27,22 @@ if (-not (Test-Path 'node_modules')) {
     npm install
 }
 
+# The Rust native module is built per platform and git-ignored upstream, so a
+# fresh clone compiles it once. Requires the Rust toolchain and MSVC build tools.
+$nativeBin = switch ($env:PROCESSOR_ARCHITECTURE) {
+    'ARM64' { 'native-module/index.win32-arm64-msvc.node' }
+    default { 'native-module/index.win32-x64-msvc.node' }
+}
+if (-not (Test-Path $nativeBin)) {
+    Write-Host "==> Native module missing ($nativeBin)"
+    if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
+        throw "The Rust toolchain is required to build it: https://rustup.rs (plus Visual Studio Build Tools, 'Desktop development with C++')."
+    }
+    Write-Host '==> Building the native module (first run, a few minutes)'
+    npm run build:native
+    if ($LASTEXITCODE -ne 0) { throw 'Native module build failed' }
+}
+
 # The installer cannot replace a running exe.
 Get-Process -Name $exeName -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 2

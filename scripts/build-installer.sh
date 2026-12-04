@@ -39,6 +39,27 @@ EXE_NAME=$(read_cfg executableName)
 
 echo "==> Building \"$APP_NAME\""
 
+# The Rust native module is built per platform and is git-ignored upstream, so a
+# fresh clone has to compile it once. Everything else (better-sqlite3, keytar)
+# comes from npm prebuilds.
+case "$(uname -s)-$(uname -m)" in
+  MINGW*x86_64*|MSYS*x86_64*|CYGWIN*x86_64*) NATIVE_BIN="native-module/index.win32-x64-msvc.node" ;;
+  Darwin-arm64) NATIVE_BIN="native-module/index.darwin-arm64.node" ;;
+  Darwin-x86_64) NATIVE_BIN="native-module/index.darwin-x64.node" ;;
+  Linux-aarch64) NATIVE_BIN="native-module/index.linux-arm64-gnu.node" ;;
+  *) NATIVE_BIN="native-module/index.linux-x64-gnu.node" ;;
+esac
+if [ ! -f "$NATIVE_BIN" ]; then
+  echo "==> Native module missing ($NATIVE_BIN)"
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "    The Rust toolchain is required to build it: https://rustup.rs" >&2
+    echo "    On Windows also install the MSVC build tools (Visual Studio Build Tools, 'Desktop development with C++')." >&2
+    exit 1
+  fi
+  echo "==> Building the native module (first run, this takes a few minutes)"
+  npm run build:native
+fi
+
 # A running instance must be closed before the installer can replace the exe.
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)

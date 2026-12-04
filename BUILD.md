@@ -16,10 +16,16 @@ and login items, so one never overwrites the other.
 
 - **Node.js 20+** and npm
 - **Windows 10/11** for the `.exe` installer (the scripts also handle macOS/Linux)
+- **Rust toolchain** ([rustup.rs](https://rustup.rs)) — the audio/stealth native
+  module (`native-module/`) is compiled per platform and is not committed, so a
+  fresh clone builds it once. The install scripts do this automatically when
+  `cargo` is present.
+- On **Windows**, the **Visual Studio Build Tools** with
+  *Desktop development with C++* (the MSVC linker the Rust module needs)
 - ~10 GB free disk for a packaged build
-- On Windows, building native modules needs the MSVC build tools **unless** the
-  repo already ships the Electron-ABI binaries in `node_modules` (a fresh
-  `npm install` on Windows generally resolves prebuilt ones)
+
+First run takes a few minutes longer because of the Rust compile; later builds
+reuse it.
 
 ---
 
