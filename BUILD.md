@@ -1,0 +1,133 @@
+# Building, installing and re-branding this fork
+
+This repository builds **two** apps from one source tree:
+
+| Build | Command | Identity |
+|---|---|---|
+| Natively (upstream) | `npm run app:build` | `com.apple.corespeechd`, `%APPDATA%\Natively` |
+| This fork's app | `scripts/build-installer.*` | from `brand.config.json`, own profile |
+
+They install side by side and keep separate data, credentials, taskbar identity
+and login items, so one never overwrites the other.
+
+---
+
+## Requirements
+
+- **Node.js 20+** and npm
+- **Windows 10/11** for the `.exe` installer (the scripts also handle macOS/Linux)
+- ~10 GB free disk for a packaged build
+- On Windows, building native modules needs the MSVC build tools **unless** the
+  repo already ships the Electron-ABI binaries in `node_modules` (a fresh
+  `npm install` on Windows generally resolves prebuilt ones)
+
+---
+
+## Build and install
+
+### Windows (PowerShell)
+
+```powershell
+git clone <this-repo> && cd <this-repo>
+npm install
+powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1
+```
+
+### Git Bash / macOS / Linux
+
+```bash
+git clone <this-repo> && cd <this-repo>
+npm install
+bash scripts/build-installer.sh
+```
+
+Both scripts:
+
+1. stop a running instance (the installer cannot replace a live exe)
+2. typecheck `electron/` and the renderer
+3. build the renderer (`vite`) and the electron bundles (`esbuild`)
+4. package with `electron-builder --config electron-builder.soundbar.cjs`
+5. copy the installer to your Desktop
+6. silently install and launch it
+
+To only produce the installer, pass `--no-install` (bash) / `-NoInstall` (PowerShell).
+
+### Updating later
+
+```bash
+git pull
+bash scripts/build-installer.sh      # or the .ps1
+```
+
+The scripts are idempotent: they rebuild from scratch each time.
+
+---
+
+## Re-branding it as your own app
+
+Name, app id, executable and icon live in **`brand.config.json`**:
+
+```json
+{
+  "appName": "SoundBar",
+  "appId": "com.soundbar.desktop",
+  "executableName": "SoundBar",
+  "iconDir": "assets/soundbar",
+  "secondApp": true
+}
+```
+
+Change it by hand, or use the helper:
+
+```bash
+# Rename only
+node scripts/customize-brand.mjs --name "Acme Copilot"
+
+# Rename and use your own logo (png/jpg/webp/svg)
+node scripts/customize-brand.mjs --name "Acme Copilot" --logo ./acme-logo.png
+
+# Full control
+node scripts/customize-brand.mjs --name "Acme Copilot" --app-id com.acme.copilot --exe AcmeCopilot
+```
+
+`--logo` regenerates the entire icon set (taskbar/installer `.ico`, window
+PNG, tray template, and the in-app mark) from your image, so nothing is left
+looking like the old brand. Then rebuild with the script above.
+
+`secondApp: true` is what makes the build independent (own profile, own
+taskbar id, no upstream update feed, local personal-use Pro unlock). Leave it on.
+
+---
+
+## Where your data lives
+
+| | Path |
+|---|---|
+| Profile (DB, credentials, settings, screenshots) | `%APPDATA%\<appName>` |
+| Logs | `Documents\natively_debug.log` |
+| Installed app (Windows) | `%LOCALAPPDATA%\Programs\<exeName>` |
+
+API keys are **never** in this repository. They are entered in the app's
+Settings and stored encrypted in the profile folder above, per machine.
+
+---
+
+## Before you push your own changes
+
+Run the secret guard; it scans every file git would commit:
+
+```bash
+node scripts/check-no-secrets.mjs
+```
+
+It exits non-zero if it finds a real-looking key, token or private key.
+
+---
+
+## What this fork does **not** contain
+
+The `premium/` directory (the Profile Intelligence / Role Insight / Auto Answer
+engines) is a **private, proprietary module** and is git-ignored upstream. It is
+not part of this repository and must not be published. This fork builds without
+it; the Pro gates open, but the premium engines that are absent fail closed, so
+the app runs on the features implemented in the open source tree.

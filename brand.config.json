@@ -1,0 +1,8 @@
+{
+  "$comment": "Brand identity for the second app built from this tree. Edit this, or run: node scripts/customize-brand.mjs --name \"YourApp\" --logo path/to/logo.png",
+  "appName": "SoundBar",
+  "appId": "com.soundbar.desktop",
+  "executableName": "SoundBar",
+  "iconDir": "assets/soundbar",
+  "secondApp": true
+}
