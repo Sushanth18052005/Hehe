@@ -1,0 +1,137 @@
+try{if(process.env.NATIVELY_UI_EVAL==='1'&&!globalThis.__nativelyDnsPinned){globalThis.__nativelyDnsPinned=1;var __dns=require('dns');var __ol=__dns.lookup.bind(__dns);__dns.lookup=function(h,o,cb){if(typeof o==='function'){cb=o;o={};}if(h==='api.natively.software'){return __dns.resolve4(h,function(e,a){if(e||!a||!a.length)return __ol(h,o,cb);if(o&&o.all)return cb(null,[{address:a[0],family:4}]);return cb(null,a[0],4);});}return __ol(h,o,cb);};console.log('[eval] dns.lookup→resolve4 pinned for api.natively.software');}}catch(__e){try{console.warn('[eval] dns pin banner failed:',__e&&__e.message);}catch(_){}}
+"use strict";
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// premium/electron/knowledge/roleInsight/types.ts
+var types_exports = {};
+__export(types_exports, {
+  CORRECTION_KINDS: () => CORRECTION_KINDS,
+  EVIDENCE_CATEGORIES: () => EVIDENCE_CATEGORIES,
+  EVIDENCE_CONFIDENCES: () => EVIDENCE_CONFIDENCES,
+  EVIDENCE_SOURCE_TYPES: () => EVIDENCE_SOURCE_TYPES,
+  GAP_SEVERITIES: () => GAP_SEVERITIES,
+  HARD_GATE_CATEGORIES: () => HARD_GATE_CATEGORIES,
+  HARD_GATE_STATES: () => HARD_GATE_STATES,
+  HARD_GATE_STATUSES: () => HARD_GATE_STATUSES,
+  MATCH_STATUSES: () => MATCH_STATUSES,
+  PRIORITY_WEIGHTS: () => PRIORITY_WEIGHTS,
+  REQUIREMENT_CATEGORIES: () => REQUIREMENT_CATEGORIES,
+  REQUIREMENT_EXTRACTOR_VERSION: () => REQUIREMENT_EXTRACTOR_VERSION,
+  REQUIREMENT_MATCHER_VERSION: () => REQUIREMENT_MATCHER_VERSION,
+  REQUIREMENT_PRIORITIES: () => REQUIREMENT_PRIORITIES,
+  ROLE_ALIGNMENTS: () => ROLE_ALIGNMENTS,
+  STATUS_CONTRIBUTION: () => STATUS_CONTRIBUTION
+});
+module.exports = __toCommonJS(types_exports);
+var REQUIREMENT_EXTRACTOR_VERSION = 1;
+var REQUIREMENT_MATCHER_VERSION = 1;
+var REQUIREMENT_CATEGORIES = [
+  "core_responsibility",
+  "technical_skill",
+  "functional_skill",
+  "experience",
+  "domain",
+  "leadership",
+  "communication",
+  "education",
+  "certification",
+  "location",
+  "authorization",
+  "clearance",
+  "logistics",
+  "preferred"
+];
+var REQUIREMENT_PRIORITIES = ["critical", "important", "supporting", "preferred"];
+var HARD_GATE_CATEGORIES = /* @__PURE__ */ new Set([
+  "location",
+  "authorization",
+  "clearance",
+  "logistics"
+]);
+var EVIDENCE_CATEGORIES = [
+  "experience",
+  "project",
+  "skill",
+  "achievement",
+  "education",
+  "certification",
+  "logistics"
+];
+var EVIDENCE_SOURCE_TYPES = [
+  "submitted_resume",
+  "other_resume",
+  "profile_intelligence",
+  "reference_file",
+  "user_confirmation"
+];
+var MATCH_STATUSES = [
+  "proven",
+  "transferable",
+  "needs_evidence",
+  "confirmed_gap",
+  "requirement_not_met",
+  "preferred"
+];
+var GAP_SEVERITIES = ["critical", "important", "minor", "preferred"];
+var HARD_GATE_STATES = ["met", "likely_met", "needs_confirmation", "not_met", "not_specified"];
+var PRIORITY_WEIGHTS = {
+  critical: 4,
+  important: 2,
+  supporting: 1,
+  preferred: 0
+};
+var STATUS_CONTRIBUTION = {
+  proven: 1,
+  transferable: 0.5,
+  confirmed_gap: 0,
+  requirement_not_met: 0
+};
+var ROLE_ALIGNMENTS = ["strong", "good", "mixed", "limited", "insufficient_information"];
+var EVIDENCE_CONFIDENCES = ["high", "moderate", "low", "insufficient"];
+var HARD_GATE_STATUSES = ["clear", "needs_confirmation", "not_met", "not_applicable"];
+var CORRECTION_KINDS = [
+  "confirm_experience",
+  "confirm_gap",
+  "evidence_unrelated",
+  "requirement_irrelevant",
+  "requirement_restored",
+  "reclassify_priority",
+  "jd_misparsed",
+  "private_note"
+];
+// Annotate the CommonJS export names for ESM import in node:
+0 && (module.exports = {
+  CORRECTION_KINDS,
+  EVIDENCE_CATEGORIES,
+  EVIDENCE_CONFIDENCES,
+  EVIDENCE_SOURCE_TYPES,
+  GAP_SEVERITIES,
+  HARD_GATE_CATEGORIES,
+  HARD_GATE_STATES,
+  HARD_GATE_STATUSES,
+  MATCH_STATUSES,
+  PRIORITY_WEIGHTS,
+  REQUIREMENT_CATEGORIES,
+  REQUIREMENT_EXTRACTOR_VERSION,
+  REQUIREMENT_MATCHER_VERSION,
+  REQUIREMENT_PRIORITIES,
+  ROLE_ALIGNMENTS,
+  STATUS_CONTRIBUTION
+});
+//# sourceMappingURL=types.js.map

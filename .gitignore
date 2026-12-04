@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 .env
 STATUS.md
@@ -33,13 +33,15 @@ tmp
 .cursorrules
 .windsurfrules
 change.md
-# nativelyapi is a separate git repo — exclude from parent repo tracking
+# nativelyapi is a separate git repo â€” exclude from parent repo tracking
 /nativelyapi
 
-# Local premium dev copy — never commit to public repo
-/premium
+# premium/ is published in THIS fork: the LICENSE (sections 3 and 10) explicitly
+# permits bypassing Pro and unlocking premium features, for personal,
+# non-commercial use. It holds the compiled engines only, no user data. See
+# PREMIUM_NOTICE.md for provenance.
 
-# Generated migration patches — private, not for public repo
+# Generated migration patches â€” private, not for public repo
 *.patch
 # Exception: the patches/ directory holds patch-package commits that MUST
 # be checked in (they re-apply automatically in postinstall). This line
@@ -79,8 +81,8 @@ build/Release
 
 # Dependency directories
 # Both spellings on purpose: the trailing slash matches only a DIRECTORY, so in
-# a git worktree — where node_modules is usually a symlink to the shared
-# install — `git add -A` happily stages it as a 120000 symlink entry pointing at
+# a git worktree â€” where node_modules is usually a symlink to the shared
+# install â€” `git add -A` happily stages it as a 120000 symlink entry pointing at
 # an absolute local path, which breaks every other checkout. The slash-less
 # pattern also matches the symlink.
 node_modules
@@ -101,7 +103,7 @@ dist/
 /native/parakeet-ane/.build/
 /native/parakeet-ane/FluidAudio/
 
-# husky auto-generated machinery — only the user-facing hook files
+# husky auto-generated machinery â€” only the user-facing hook files
 # (e.g. .husky/pre-commit) are committed.
 .husky/_
 
@@ -224,7 +226,7 @@ native-module/target/
 native-module/*.node
 # Windows locks a loaded .node against overwrite, so build-native.js moves the
 # previous artifact aside before rebuilding (see the win32 branch there). The
-# leftover is deleted once nothing holds it — usually on the next build.
+# leftover is deleted once nothing holds it â€” usually on the next build.
 native-module/*.node.stale-*
 # A module that fails a link check is kept beside as .rejected-<time> for
 # inspection (checkOrReject in build-native.js).
@@ -288,7 +290,7 @@ scratch/
 
 # Scratch, prompt, and temporary files moved to foxinthehole/
 foxinthehole/
-# Merge-conflict / backup artifacts (e.g. LLMHelper.ts.orig — never commit)
+# Merge-conflict / backup artifacts (e.g. LLMHelper.ts.orig â€” never commit)
 *.orig
 
 # Report and documentation files (dev-only)
@@ -341,7 +343,7 @@ profile.md
 # NOT ignored: electron-builder.signed.cjs is the production build config that
 # `npm run dist:signed` loads. It was swept into this block of scratch reports and
 # then deleted by the "remove tracked files per updated .gitignore" cleanup, which
-# broke every signed build with ENOENT. It holds NO secrets — the notarytool
+# broke every signed build with ENOENT. It holds NO secrets â€” the notarytool
 # credential lives in the macOS keychain; only the profile NAME and the (public)
 # Team ID appear in the file, and the signing identity is auto-discovered.
 REMAINING_ISSUES_FIX_REPORT.md
@@ -356,7 +358,7 @@ FINAL_PROFILE_INTELLIGENCE_RELEASE_REPORT.md
 _verify_backend_architect.md
 _verify_code_review.md
 _verify_test_engineer.md
-\# Natively Intelligence OS — Phase-by-Ph.md
+\# Natively Intelligence OS â€” Phase-by-Ph.md
 ANSWER_DIVERSITY_REPORT.md
 BACKGROUND_JOB_ISOLATION_REPORT.md
 FINAL_PROFILE_INTELLIGENCE_PRODUCT_QUALITY_REPORT.md
@@ -415,7 +417,7 @@ docs/
 
 # Round-7 cleanup (2026-07-01, hardened after senior review): large
 # reference PDFs and debug artifacts should NEVER be committed. Keep
-# patterns narrow — broad patterns like `Sample*.pdf` and `*thesis*.pdf`
+# patterns narrow â€” broad patterns like `Sample*.pdf` and `*thesis*.pdf`
 # would silently ignore legitimate PDFs (invoices, resumes, etc.). Use
 # the exact filename + the debug-artifacts directory + a single specific
 # pattern for the `Sample thesis for testing.pdf` filename family.
@@ -426,24 +428,24 @@ Sample thesis for testing.pdf
 # Live-smoke harness scratch dir (created at runtime by scripts/smoke-document-grounded.js)
 /.smoke-sandbox/
 
-# User-submitted crash reports / debug logs (device + session diagnostics — never commit)
+# User-submitted crash reports / debug logs (device + session diagnostics â€” never commit)
 user log/
 *.ips
 
 # --- branch-integration safety hardening (2026-07-23) ---
-# Third-party dispute / billing evidence dirs — never push
+# Third-party dispute / billing evidence dirs â€” never push
 /dispute-evidence-*/
 /dispute-evidence-*
 /dispute_evidence/
 scripts/*evidence*.py
 scripts/combine_*_single_file.py
 # The dispute handover docs are ALSO written to the repo root, outside every
-# directory rule above — byte-identical strays that a `git add -A` would sweep
+# directory rule above â€” byte-identical strays that a `git add -A` would sweep
 # in. This repo is PUBLIC and those files carry a named customer's email, phone
 # number and home address, so the root copies need their own rule.
 /*_DISPUTE_HANDOVER.md
 /*_DISPUTE_*.md
-# Autopilot campaign prompts — internal docs, not source
+# Autopilot campaign prompts â€” internal docs, not source
 /HANDOFF*.md
 /NATIVELY_CONTEXT_SYSTEM_SIMPLIFICATION_PROMPT.md
 # Evidence/data-access briefing for investigation agents. Carries no secret
@@ -476,9 +478,9 @@ campaign3-log.md
 contextauthresearchdoc.md
 test/
 test-fixtures/
-# …except the two tiny documents SafeDocumentTextExtractor needs. The rest of
+# â€¦except the two tiny documents SafeDocumentTextExtractor needs. The rest of
 # test-fixtures/ is a 46MB corpus regenerated with live MiniMax calls, which no
-# CI run can reproduce — so those two suites failed on every run for want of a
+# CI run can reproduce â€” so those two suites failed on every run for want of a
 # 3.7KB PDF and a 2.2KB DOCX. These are generated deterministically by
 # scripts/e2e/lib/docwriters.mjs (jsPDF + JSZip, no network, no model) and carry
 # only the marker names the tests assert on.
@@ -493,13 +495,13 @@ traces3/
 fixtures/
 # ...but NOT test fixtures that suites import. The blanket `fixtures/` above swept up
 # electron/**/__tests__/fixtures/*, which the "remove tracked files per updated
-# .gitignore" cleanup then deleted — leaving 4 test files importing modules that no
+# .gitignore" cleanup then deleted â€” leaving 4 test files importing modules that no
 # longer existed. Both lines are required and must stay in this order: git will not
 # descend into an excluded directory, so the directory itself has to be re-included
 # before its contents can be.
 !electron/**/__tests__/fixtures/
 !electron/**/__tests__/fixtures/**
-# Same sweep deleted tests/fixtures/modes/* (73 files) in 6f8e3329 — the mode
+# Same sweep deleted tests/fixtures/modes/* (73 files) in 6f8e3329 â€” the mode
 # reference-file corpus that CustomModes / ModePersonaScenarios / Seminar /
 # ModeFixtureIntegrity / ModeBleedingMatrix import. That turned ~120 suite
 # cases into unconditional ENOENT failures on every fresh checkout. Restored
@@ -523,17 +525,17 @@ docs/*
 # Per-release notes are published artifacts (linked from the README), not scratch notes.
 !docs/releases/
 !docs/releases/**
-# Usage ledger — the progress file is the mandated handoff contract across three
+# Usage ledger â€” the progress file is the mandated handoff contract across three
 # campaigns (16 architectural decisions, 5 open findings, the full forensics
 # record), the architecture doc is the system's specification, and the privacy
 # diff is a release gate. Untracked, none of it survives a fresh clone or a
-# worktree — which is exactly where the next person picks this up.
+# worktree â€” which is exactly where the next person picks this up.
 !docs/usage-ledger-architecture.md
 !docs/usage-ledger-progress.md
 !docs/usage-ledger-privacy-diff.md
-# TypeScript 7 upgrade — audit + report are deliverables, not scratch notes,
+# TypeScript 7 upgrade â€” audit + report are deliverables, not scratch notes,
 # so they are allowlisted out of the blanket `docs/*` ignore above.
-# Auto Answer V3 campaign — the progress file is the resume contract for the
+# Auto Answer V3 campaign â€” the progress file is the resume contract for the
 # autopilot (a fresh session must be able to continue from it alone) and the
 # two specs govern every phase. Same reasoning as the usage-ledger entries.
 !docs/autopilot/
@@ -542,12 +544,12 @@ docs/*
 !docs/specs/auto-answer-v2-spec.md.md
 !docs/specs/auto-answer-v3-amendments.md
 # Reference-retrieval investigation + fix plan (2026-08-28 beta report). These
-# are the handover contract for the next agent — a fresh session must be able to
+# are the handover contract for the next agent â€” a fresh session must be able to
 # pick the work up from these four files alone, and a worktree agent cannot see
 # an ignored path at all. Same reasoning as the autopilot entries above.
 !docs/retrieval-handoff/
 !docs/retrieval-handoff/**
-# Homebrew cask — the distribution runbook for the tap (issue #577). It carries
+# Homebrew cask â€” the distribution runbook for the tap (issue #577). It carries
 # the two steps that cannot be automated from this repo (creating the tap repo,
 # adding HOMEBREW_TAP_TOKEN) and the tag-case constraint the cask URL depends
 # on. Untracked, a fresh clone ships a cask nobody knows how to publish.
@@ -555,12 +557,12 @@ docs/*
 benchmark-results/
 
 
-# Role Insight visual harness — generated artifacts (regenerate with
+# Role Insight visual harness â€” generated artifacts (regenerate with
 # `electron scripts/dump-role-insight-fixture.mjs` + `node scripts/role-insight-harness/build.mjs`)
 /scripts/.role-insight-fixture.json
 /scripts/role-insight-harness/dist/
 
-# Unbuilt feature PRDs — planning documents, never shipped to the public repo
+# Unbuilt feature PRDs â€” planning documents, never shipped to the public repo
 /upcoming/
 
 # Working-directory artifacts that are NOT part of this application.
@@ -568,10 +570,10 @@ benchmark-results/
 #   natively-control/    a separate 1.8 GB / 41k-file project checkout
 #   chargeback_evidence/ payment-dispute documents (business records, not code)
 #   undefined/           written by a bug that resolved a path to the literal
-#                        string "undefined" — if this reappears, fix the caller
+#                        string "undefined" â€” if this reappears, fix the caller
 #   natively_debug.size* one-off debug dumps
 #   pitch/               investor pitch deck + DPIIT notes (business material,
-#                        and this repo is public — a deck does not belong in it)
+#                        and this repo is public â€” a deck does not belong in it)
 #   researc              a personal chat transcript, saved by a shell redirect
 #                        that lost its filename. Kept locally, never committed.
 /natively-control/
@@ -584,14 +586,14 @@ benchmark-results/
 benchmarks/reranker-eval/results/
 
 # Reranker/embedding evaluation artefacts and non-shipped weights.
-# bge-reranker-large is NOT in scripts/download-models.js's manifest — it is a
+# bge-reranker-large is NOT in scripts/download-models.js's manifest â€” it is a
 # benchmark-only model (~553MB) and must never enter the repo or a build.
 resources/models/Xenova/bge-reranker-large/
 embedding-benchmark/
 
 # Dev-mode model cache. transformers.js is given `env.cacheDir = <cwd>/models`
 # when the app is unpackaged, so running a local reranker or embedder in dev
-# downloads weights here — 125MB appeared during one benchmark run. The three
+# downloads weights here â€” 125MB appeared during one benchmark run. The three
 # tracked JSON files under models/Xenova/bge-reranker-base are force-added and
 # stay; everything else is a redownloadable cache that must never be committed.
 models/*
@@ -604,7 +606,7 @@ models/Xenova/bge-reranker-base/*
 # Router benchmark training checkpoints (PyTorch .pt, up to 570 MB each). Artifacts, never source.
 scripts/intent-benchmark/trained/
 
-# Router benchmark SLM baseline: Qwen3-0.6B Q4_0, 409 MB in ONE file — well over
+# Router benchmark SLM baseline: Qwen3-0.6B Q4_0, 409 MB in ONE file â€” well over
 # GitHub's 100 MB blob limit, so a stray `git add -A` here does not just bloat the
 # repo, it produces a history that cannot be pushed at all. Downloaded for the
 # `slm-qwen3-06b` provider in scripts/intent-benchmark/run.mjs and measured at p95
@@ -636,7 +638,7 @@ scripts/intent-benchmark/reports/hybrid-wide-cs.json
 scripts/intent-benchmark/reports/none-always-answer-cs.json
 
 # Local-embedding bake-off binary output (2026-09-21, docs/local-embedding-benchmark.md).
-# The per-model sqlite-vec indexes are ~18MB of regenerable vectors — this repo
+# The per-model sqlite-vec indexes are ~18MB of regenerable vectors â€” this repo
 # has already had one commit sweep hundreds of MB of model binaries into its
 # history, so they are ignored by path. The JSON/CSV results beside them are
 # small and deliberately NOT ignored.
@@ -655,7 +657,7 @@ resources/models/Xenova/all-MiniLM-L6-v2/
 resources/models/Xenova/multilingual-e5-small/*
 !resources/models/Xenova/multilingual-e5-small/manifest.json
 
-# 9Router provider — the design records endpoint behaviour verified against a
+# 9Router provider â€” the design records endpoint behaviour verified against a
 # live instance (auth split by HTTP verb, capabilities carried on /v1/models)
 # that is not recoverable from the vendor's docs, plus the reasoning behind the
 # `ninerouter` internal id. A later session changing this provider needs it.
@@ -679,15 +681,15 @@ docs/plans/*
 !docs/diagrams/
 !docs/diagrams/README.md
 
-# Live RAG probe scratch userdata — the probes mkdir these and the app fills
+# Live RAG probe scratch userdata â€” the probes mkdir these and the app fills
 # them with a multi-MB natively.db. Generated output, not a fixture.
 tests/e2e-modes/live-userdata/
 tests/e2e-modes/hosted-userdata-*/
 
-# Written by `npm run dev:agent` — per-worktree CDP port + session id.
+# Written by `npm run dev:agent` â€” per-worktree CDP port + session id.
 agent-browser.json
 
-# ── Local scratch / benchmark output / RE artifacts (untracked 2026-10-04) ──
+# â”€â”€ Local scratch / benchmark output / RE artifacts (untracked 2026-10-04) â”€â”€
 # The opencode sweep (9efd5e72) committed ~383k lines of benchmark JSON, runtime
 # sqlite DBs, and reverse-engineering scratch dumps into the repo. They were
 # untracked (kept on disk) and are ignored here so they do not creep back.
@@ -739,7 +741,7 @@ agent-browser.json
 # Auto Answer decider graph: a paid, private download (userData), never in the repo or installer
 resources/models/auto-answer-decider/*.onnx
 
-# ─── This fork: second-app build outputs ────────────────────────────────────
+# â”€â”€â”€ This fork: second-app build outputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Branded installers and unpacked builds (regenerated by scripts/build-installer.*)
 /release-soundbar/
 *.blockmap
